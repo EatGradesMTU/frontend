@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;300;400;700&display=swap" rel="stylesheet">
+<title>EatGrades.MTU</title>
+<style>
+    
+    body {
+    display: flex;
+    flex-direction: column;
+    background-color: #1D1D1D;
+    justify-content: center;
+    align-items: center;
+    }
+h1{
+    color: #E6E980;
+    text-align: center;
+    font-family: "Montserrat", sans-serif;
+    font-size: 55px;
+}
+form {
+    align-items: center;
+    justify-content: center;
+}
+#searchBar{
+    color: #E2E2E2;
+    border-width: 4px;
+    border-color: #E6E980;
+    font-family: "Montserrat", sans-serif;
+    width: 300px;
+    height: 30px;
+
+}
+
+input[type="search"] {
+    color: #1D1D1D1D;
+    font-family: "Montserrat", sans-serif;
+}
+#searchButton {
+    background-color:#E6E980;
+    height: 26px;
+     font-family: "Montserrat", sans-serif;
+     height: 30px;
+}
+#courseNames {
+    display: flex;
+    font-size: 25px;
+}
+#choices {
+    display: flex;
+    gap: 70px;
+}
+#semester {
+    background-color:#655dff;
+    color: #E6E980;
+    font-family: "Montserrat", sans-serif;
+    width: 145px;
+    height: 30px;
+}
+#professor {
+    background-color:#655dff;
+    color:  #E6E980;
+    font-family: "Montserrat", sans-serif;
+    width: 145px;
+}
+#courseNameStatic {
+    font-family: "Montserrat", sans-serif;
+    color: #E2E2E2;
+}
+#courseNameDynamic {
+    font-family: "Montserrat", sans-serif;
+    color: #E2E2E2;
+}
+#not_affiliated {
+    font-family: "Montserrat", sans-serif;
+    color: #E2E2E2;
+}
+</style>
+</head>
+<body>
+<h1>EatGrades.mtu</h1>
+<form id="form" role="search">
+    <input type="search" id="searchBar" name="s" placeholder="Search for a course...">
+    <button id = "searchButton">Search</button>
+</form>
+<div id = "courseNames">
+    <p id="courseNameStatic">Course Name:</p>
+    <p id="courseNameDynamic"> </p> <!--Fill this out later with Course name, added by js-->
+</div>
+<div id = "choices">
+    <select id = "semester">
+        <option value="option1">Option 1</option>
+        <!--Fill this out with semester options from the spreadsheets, this is just a test-->
+    </select>
+    <select id = "professor">
+        <option value="option2">Option 1</option>
+        <!--Fill this out with professor options from the spreadsheets, this is just a test-->
+    </select>
+</div>
+</body>
+<footer>
+    <p id ="not_affiliated"> We are not affiliated with Michigan Technological University!</p>
+</footer>
+
+</html>
