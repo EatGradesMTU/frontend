@@ -1,18 +1,16 @@
 const ctx = document.getElementById('chart');
-const input = document.getElementById('fileInput');
 const courseSearch = document.getElementById('searchBar');
+
+const searchButton = document.getElementById('searchButton');
+
+
+const url = "http://localhost:8080"
+
 Chart.defaults.borderColor = "#B9BBBD";
 
 var chosenCourse = "Zoology";
 var chart;
 var persistent_data;
-
-function reader(file, ci) {
-  const fr = new FileReader();
-  fr.onload = () => ci(null, fr.result);
-  fr.onerror = (err) => ci(err);
-  fr.readAsText(file);
-}
 
 const plugin = {
   id: 'customCanvasBackgroundColor',
@@ -60,59 +58,53 @@ function drawChart(data, course) {
     });
 }
 
-function parseData(data, course) {
-  const lines = data.split("\n");
-  var gradeData = new Array(8);
-  gradeData = [0, 0, 0, 0, 0, 0, 0, 0];
-  for (const line in lines) {
-    const row = lines[line].split("\t");
-    // Filter out data by course
-    if (row[3].toUpperCase() === course.toUpperCase()) {
-      switch (row[6]) {
-        case "A":
-          gradeData[0] += parseInt(row[7]);
-          break;
-        case "AB":
-          gradeData[1] += parseInt(row[7]);
-          break;
-        case "B":
-          gradeData[2] += parseInt(row[7]);
-          break;
-        case "BC":
-          gradeData[3] += parseInt(row[7]);
-          break;
-        case "C":
-          gradeData[4] += parseInt(row[7]);
-          break;
-        case "CD":
-          gradeData[5] += parseInt(row[7]);
-          break;
-        case "D":
-          gradeData[6] += parseInt(row[7]);
-          break;
-        case "F":
-          gradeData[7] += parseInt(row[7]);
-          break;
-      }
-    }
-  }
-  drawChart(gradeData, course);
-}
+
 
 courseSearch.addEventListener('keydown', (event) => {
   if (event.key == 'Enter') {
     chosenCourse = event.currentTarget.value;
     if (persistent_data != null) {
-      parseData(persistent_data, chosenCourse);
+      //parseData(persistent_data, chosenCourse);
     }
   }
 });
 
-input.addEventListener('change', (event) => {
-  // Read file
-  let data = event.target.files[0];
-  reader(data, (err, res) => {
-    persistent_data = res;
-    parseData(res, chosenCourse);
-  })
+//Grabs the data from the backend and parses into the correct gradeData array and shows the graph
+async function parseData(subject, course) {
+  try {
+    console.log("Started calling data");
+    const response = await fetch(`${url}/sheet/${subject}/${course}`);
+
+    if(!response.ok) {
+      throw new Error("FAILED TO RETREIVE FROM BACKEND");
+    }
+    const result = await response.json();
+    persistent_data = result;
+    
+    gradeData = Array(8);
+    gradeData[0] = result["A"];
+    gradeData[1] = result["AB"];
+    gradeData[2] = result["B"];
+    gradeData[3] = result["BC"];
+    gradeData[4] = result["C"];
+    gradeData[5] = result["CD"];
+    gradeData[6] = result["D"];
+    gradeData[7] = result["F"];
+
+
+    drawChart(gradeData, `${subject}${course}`);
+    console.log(result);
+
+  } catch (error) {
+    chart.destroy();
+    console.error(error.message);
+  }
+
+  
+}
+
+searchButton.addEventListener('click', (event) => {
+  console.log(courseSearch.value);
+  var result = courseSearch.value.match(/[A-Za-z]+|\d+/g); //Splits the string from letters and numbers
+  parseData(result[0], result[1])
 });
