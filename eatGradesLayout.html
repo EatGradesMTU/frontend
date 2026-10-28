@@ -23,7 +23,6 @@ form {
     justify-content: center;
 }
 #searchBar{
-    color: #000000;
     border-width: 4px;
     border-color: #E6E980;
     font-family: "Montserrat", sans-serif;
@@ -33,7 +32,7 @@ form {
 }
 
 input[type="search"] {
-    color: #1D1D1D1D;
+    color: #1D1D1D;
     font-family: "Montserrat", sans-serif;
 }
 #searchButton {
@@ -78,8 +77,8 @@ input[type="search"] {
 </style>
 </head>
 <body>
-<h1>EatGrades.mtu</h1>
-<form id="form" role="search" onsubmit="return false">
+<h1>EatGradesMTU</h1>
+<form id="form" role="search">
     <input type="search" id="searchBar" name="s" placeholder="Search for a course...">
     <button id = "searchButton">Search</button>
 </form>
@@ -97,15 +96,10 @@ input[type="search"] {
         <!--Fill this out with professor options from the spreadsheets, this is just a test-->
     </select>
 </div>
-<div class="chart-container" style="position: relative; width:60%">
-    <canvas id="chart"></canvas>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="table.js"></script>
-</body>
 <footer>
     <p id ="not_affiliated"> We are not affiliated with Michigan Technological University!</p>
 </footer>
+</body>
+
 
 </html>
