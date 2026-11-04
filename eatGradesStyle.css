@@ -1,5 +1,4 @@
-   
-    body {
+body {
     display: flex;
     flex-direction: column;
     background-color: #1D1D1D;
@@ -10,7 +9,8 @@ h1{
     color: #E6E980;
     text-align: center;
     font-family: "Montserrat", sans-serif;
-    font-size: 55px;
+    font-size: 400%;
+    margin-bottom: 5px;
 }
 form {
     align-items: center;
@@ -20,9 +20,9 @@ form {
     border-width: 4px;
     border-color: #E6E980;
     font-family: "Montserrat", sans-serif;
-    width: 300px;
+    width: 350px;
     height: 30px;
-
+    margin-top: 10px;
 }
 
 input[type="search"] {
@@ -31,51 +31,86 @@ input[type="search"] {
 }
 #searchButton {
     background-color:#E6E980;
-    height: 26px;
-     font-family: "Montserrat", sans-serif;
-     height: 30px;
+    font-family: "Montserrat", sans-serif;
+    height: 30px;
 }
-#courseNames {
-    display: flex;
-    font-size: 25px;
-}
+
 #choices {
     display: flex;
     gap: 70px;
 }
 #semester {
-    background-color:#655dff;
-    color: #E6E980;
+    background-color: #E6E980;
+    color: #1D1D1D;
     font-family: "Montserrat", sans-serif;
-    width: 145px;
+    width: 190px;
     height: 30px;
 }
 #professor {
-    background-color:#655dff;
-    color:  #E6E980;
+    background-color: #E6E980;
+    color: #1D1D1D;
     font-family: "Montserrat", sans-serif;
-    width: 145px;
+    width: 190px;
 }
 #section {
-    background-color:#655dff;
-    color: #E6E980;
+    background-color: #E6E980;
+    color: #1D1D1D;
     font-family: "Montserrat", sans-serif;
-    width: 145px;
+    width: 190px;
     
 }
 #courseNameStatic {
     font-family: "Montserrat", sans-serif;
     color: #E2E2E2;
+    margin-bottom: 0px;
 }
 #courseNameDynamic {
     font-family: "Montserrat", sans-serif;
     color: #E2E2E2;
+    overflow-wrap: anywhere;
+    margin-top: 0px;
 }
 #not_affiliated {
     font-family: "Montserrat", sans-serif;
     color: #E2E2E2;
-    position: fixed;
-    bottom: 0;
-    transform: translateX(-50%);
-    /*!--centers the text 50% on the screen, works for mobile and desktop */
+    margin-top: 5px;
+    margin-bottom: 20px;
+}
+@media (max-width: 650px){
+    h1 {
+        font-size: 40px;
+    }
+    #searchBar {
+        height: 30px;
+        width: 200px;
+
+    }
+    #searchButton {
+        height: 30px;
+    }
+    #courseNameStatic {
+        font-size: 20px;
+    }
+    #courseNameDynamic {
+        font-size: 20px;
+    }
+    #choices {
+        flex-direction: column;
+        gap: 5px;
+    }
+    #professor {
+        height: 30px;
+        width: 225px;
+    }
+    #semester {
+        height: 30px;
+        width: 225px;
+    }
+    #section {
+        height: 30px;
+        width: 225px;
+    }
+    #not_affiliated {
+        font-size: 10px;
+    }
 }
