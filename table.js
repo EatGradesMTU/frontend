@@ -4,7 +4,7 @@ const courseSearch = document.getElementById('searchBar');
 const searchButton = document.getElementById('searchButton');
 
 
-const url = "http://localhost:8080"
+const url = "https://api.eatgradesmtu.com"
 
 Chart.defaults.borderColor = "#B9BBBD";
 
@@ -104,6 +104,7 @@ async function parseData(subject, course) {
 }
 
 searchButton.addEventListener('click', (event) => {
+  console.log("STARTED PULLING COURSE DATA");
   console.log(courseSearch.value);
   var result = courseSearch.value.match(/[A-Za-z]+|\d+/g); //Splits the string from letters and numbers
   parseData(result[0], result[1])

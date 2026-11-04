@@ -3,13 +3,14 @@
 <head>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;300;400;700&display=swap" rel="stylesheet">
     <link href="eatGradesStyle.css" rel="stylesheet">
+    <script ></script>
 <title>EatGradesMTU</title>
 </head>
 <body>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <h1>EatGradesMTU</h1>
 <p id ="not_affiliated"> We are not affiliated with Michigan Technological University!</p>
-<form id="form" role="search">
+<form id="form" role="search" onsubmit="return false">
     <input type="search" id="searchBar" name="s" placeholder="Search for a course...">
     <button id = "searchButton">Search</button>
 </form>
@@ -28,6 +29,15 @@
         <option value="option3">Option 1</option>
         <!--Fill this out with section options from the spreadsheets, this is just a test-->
     </select>
+
+
+    
 </div>
+<!-- Keep this here for charts to render-->
+<div class="chart-container" style="position: relative; width:60%">
+    <canvas id="chart"></canvas>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="table.js"></script>
 </body>
 </html>
