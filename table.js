@@ -3,6 +3,8 @@ const courseSearch = document.getElementById('searchBar');
 
 const searchButton = document.getElementById('searchButton');
 
+const medianElement = document.getElementById('median');
+const totalElement = document.getElementById('total');
 
 const url = "https://api.eatgradesmtu.com"
 
@@ -78,29 +80,57 @@ async function parseData(subject, course) {
     if(!response.ok) {
       throw new Error("FAILED TO RETREIVE FROM BACKEND");
     }
-    const result = await response.json();
+
+    var result = new Map(Object.entries(await response.json()));
+    result = new Map(result.entries().toArray().sort()); // Sort map so median isnt messed up
     persistent_data = result;
+
+    // Convert values into integers
+    for (entry of result.entries()) {
+      result.set(entry[0], parseInt(entry[1]));
+    }
     
     gradeData = Array(8);
-    gradeData[0] = result["A"];
-    gradeData[1] = result["AB"];
-    gradeData[2] = result["B"];
-    gradeData[3] = result["BC"];
-    gradeData[4] = result["C"];
-    gradeData[5] = result["CD"];
-    gradeData[6] = result["D"];
-    gradeData[7] = result["F"];
+    gradeData[0] = result.get("A");
+    gradeData[1] = result.get("AB");
+    gradeData[2] = result.get("B");
+    gradeData[3] = result.get("BC");
+    gradeData[4] = result.get("C");
+    gradeData[5] = result.get("CD");
+    gradeData[6] = result.get("D");
+    gradeData[7] = result.get("F");
 
+    // Clean gradeData
+    for (i = 0; i < 8; i++) {
+      if (gradeData[i] === undefined) { gradeData[i] = 0; }
+    }
+
+    // Total
+    console.log(gradeData);
+    const totalGrades = Math.sumPrecise(gradeData);
+    const totalStudents = Math.sumPrecise(result.values().toArray());
+
+    // Median
+    var median;
+    var i = 0;
+    for(entry of result.entries()) {
+      i += entry[1];
+      if (i > totalGrades / 2) {
+        median = entry[0];
+        break;
+      }
+    }
+
+    medianElement.innerHTML = "Median Grade: "+median;
+    totalElement.innerHTML = "Total Students: "+totalStudents;
 
     drawChart(gradeData, `${subject}${course}`);
     console.log(result);
 
   } catch (error) {
-    chart.destroy();
     console.error(error.message);
+    chart.destroy();
   }
-
-  
 }
 
 searchButton.addEventListener('click', (event) => {

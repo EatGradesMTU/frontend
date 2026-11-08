@@ -59,7 +59,7 @@ input[type="search"] {
     width: 190px;
     
 }
-#courseNameStatic {
+#courseNameStatic, #total, #median {
     font-family: "Montserrat", sans-serif;
     color: #E2E2E2;
     margin-bottom: 0px;
