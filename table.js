@@ -106,7 +106,6 @@ async function parseData(subject, course) {
     }
 
     // Total
-    console.log(gradeData);
     const totalGrades = Math.sumPrecise(gradeData);
     const totalStudents = Math.sumPrecise(result.values().toArray());
 
