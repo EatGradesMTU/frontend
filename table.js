@@ -75,7 +75,7 @@ courseSearch.addEventListener('keydown', (event) => {
 async function parseData(subject, course) {
   try {
     console.log("Started calling data");
-    const response = await fetch(`${url}/sheet/${subject}/${course}`);
+    const response = await fetch(`${url}/sheet/${subject}-${course}/s=Sum`);
 
     if(!response.ok) {
       throw new Error("FAILED TO RETREIVE FROM BACKEND");
