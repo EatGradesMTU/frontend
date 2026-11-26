@@ -6,13 +6,20 @@ const searchButton = document.getElementById('searchButton');
 const medianElement = document.getElementById('median');
 const totalElement = document.getElementById('total');
 
+const semesterDropdown = document.getElementById('semester');
+const professorDropdown = document.getElementById('professor');
+const sectionDropdown = document.getElementById('section');
+
+const semesters = ["Fall_2025","Spring_2026","Summer_2026"];
+
 const url = "https://api.eatgradesmtu.com"
 
 Chart.defaults.borderColor = "#B9BBBD";
 
-var chosenCourse = "Zoology";
 var chart;
 var persistent_data;
+var persistent_subject = "MA";
+var persistent_course = "1161";
 
 const plugin = {
   id: 'customCanvasBackgroundColor',
@@ -72,10 +79,10 @@ courseSearch.addEventListener('keydown', (event) => {
 });
 
 //Grabs the data from the backend and parses into the correct gradeData array and shows the graph
-async function parseData(subject, course) {
+async function parseData(subject, course, filter) {
   try {
     console.log("Started calling data");
-    const response = await fetch(`${url}/sheet/${subject}-${course}/s=Sum`);
+    const response = await fetch(`${url}/sheet/${subject}-${course}/${filter}`);
 
     if(!response.ok) {
       throw new Error("FAILED TO RETREIVE FROM BACKEND");
@@ -85,6 +92,74 @@ async function parseData(subject, course) {
     result = new Map(result.entries().toArray().sort()); // Sort map so median isnt messed up
     persistent_data = result;
 
+    // Clean dropdown results and get data
+    if (filter[0] != 'i') {
+      // Professor
+      while (professorDropdown.children.length > 1) {
+        professorDropdown.removeChild(professorDropdown.children[1]);
+      } 
+
+      const professorResponse = await fetch(`${url}/sheet/${subject}-${course}/getInstructors`);
+
+      if(!professorResponse.ok) {
+        throw new Error("FAILED TO RETREIVE FROM BACKEND");
+      }
+
+      const professors = new Map(Object.entries(await professorResponse.json()));
+
+      for (entry of professors.entries()) {
+        const para = document.createElement(`option`);
+        para.innerText = entry[1];
+        para.id = entry[0];
+        professorDropdown.appendChild(para);
+      }
+    }
+    
+      // Section
+      while (sectionDropdown.children.length > 1) {
+        sectionDropdown.removeChild(sectionDropdown.children[1]);
+      } 
+
+      const sectionResponse = await fetch(`${url}/sheet/${subject}-${course}/getSections`);
+
+      if(!sectionResponse.ok) {
+        throw new Error("FAILED TO RETREIVE FROM BACKEND");
+      }
+
+      const sections = new Map(Object.entries(await sectionResponse.json()));
+
+      for (entry of sections.entries()) {
+        const para = document.createElement(`option`);
+        para.innerText = entry[1];
+        para.id = entry[0];
+        sectionDropdown.appendChild(para);
+      }
+
+      // Semester
+    if (filter[0] != 's' || filter === 's=Sum') {
+      while (semesterDropdown.children.length > 1) {
+        semesterDropdown.removeChild(semesterDropdown.children[1]);
+      }
+
+      for (i = 0; i < semesters.length; i++) {
+        const semesterResponse = await fetch(`${url}/sheet/${subject}-${course}/s=${semesters[i]}`);
+
+        if(!semesterResponse.ok) {
+          throw new Error("FAILED TO RETREIVE FROM BACKEND");
+        }
+        
+        try {
+          const semesterData = new Map(Object.entries(await semesterResponse.json()));
+
+          const para = document.createElement(`option`);
+          para.innerText = semesters[i];
+          para.id = i;
+          semesterDropdown.appendChild(para);
+        } catch(error) {
+
+        }
+      }
+    }
     // Convert values into integers
     for (entry of result.entries()) {
       result.set(entry[0], parseInt(entry[1]));
@@ -126,15 +201,36 @@ async function parseData(subject, course) {
     drawChart(gradeData, `${subject}${course}`);
     console.log(result);
 
+    persistent_course = course;
+    persistent_subject = subject;
+
   } catch (error) {
     console.error(error.message);
     chart.destroy();
   }
 }
 
+professorDropdown.addEventListener('change', (event) => {
+  console.log(professorDropdown.value);
+  if (professorDropdown.value === 'option2') {
+    parseData(persistent_subject, persistent_course, `s=Sum`);
+  } else {
+    parseData(persistent_subject, persistent_course, `i=${professorDropdown.value}`);
+  }
+});
+
+semesterDropdown.addEventListener('change', (event) => {
+  console.log(semesterDropdown.value);
+  if (semesterDropdown.value === 'option1') {
+    parseData(persistent_subject, persistent_course, `s=Sum`);
+  } else {
+    parseData(persistent_subject, persistent_course, `s=${semesterDropdown.value}`);
+  }
+});
+
 searchButton.addEventListener('click', (event) => {
   console.log("STARTED PULLING COURSE DATA");
   console.log(courseSearch.value);
   var result = courseSearch.value.match(/[A-Za-z]+|\d+/g); //Splits the string from letters and numbers
-  parseData(result[0], result[1])
+  parseData(result[0], result[1], 's=Sum');
 });
