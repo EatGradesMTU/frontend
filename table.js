@@ -10,6 +10,8 @@ const semesterDropdown = document.getElementById('semester');
 const professorDropdown = document.getElementById('professor');
 const sectionDropdown = document.getElementById('section');
 
+const dataLink = document.getElementById('rawData');
+
 const semesters = ["Fall_2025","Spring_2026","Summer_2026"];
 
 const url = "https://api.eatgradesmtu.com"
@@ -83,6 +85,8 @@ async function parseData(subject, course, filter) {
   try {
     console.log("Started calling data");
     const response = await fetch(`${url}/sheet/${subject}-${course}/${filter}`);
+
+    dataLink.href = `${url}/sheet/${subject}-${course}/${filter}`;
 
     if(!response.ok) {
       throw new Error("FAILED TO RETREIVE FROM BACKEND");
