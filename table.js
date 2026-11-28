@@ -12,7 +12,7 @@ const sectionDropdown = document.getElementById('section');
 
 const dataLink = document.getElementById('rawData');
 
-const semesters = ["Fall_2025","Spring_2026","Summer_2026"];
+const semesters = ["Fall_2019", "Spring_2020", "Summer_2020", "Fall_2020", "Spring_2021", "Summer_2021", "Fall_2021", "Spring_2022", "Summer_2022", "Fall_2022", "Spring_2023", "Summer_2023", "Fall_2023", "Spring_2024", "Summer_2024", "Fall_2024", "Spring_2025", "Summer_2025", "Fall_2025","Spring_2026","Summer_2026"];
 
 const url = "https://api.eatgradesmtu.com"
 
