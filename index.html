@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!--Add font for css, link stylesheet-->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;300;400;700&display=swap" rel="stylesheet">
+    <link href="eatGradesStyle.css" rel="stylesheet">
+    <!--Title on window-->
+<title>EatGradesMTU</title>
+</head>
+<body>
+    <!--scaling, used for css mobile view-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--Title on page, warning for non affiliation-->    
+<h1>EatGradesMTU</h1>
+<p id ="not_affiliated"> We are not affiliated with Michigan Technological University!</p>
+<!--Search bar to look up course, takes input from searchButton-->
+<form id="form" role="search">
+    <input type="search" id="searchBar" name="s" placeholder="Search for a course...">
+    <button id = "searchButton">Search</button>
+</form>
+<!--Course name: text and course name that is filled with selected class-->
+<p id="courseNameStatic">Course Name: </p>
+<p id="courseNameDynamic"></p> <!--Fill this out later with Course name, added by js-->
+<!--Dropdown menus for semester, prof, section, filled out for selected class later-->
+<div id = "choices">
+    <select id = "semester">
+        <option value="option1">Option 1</option>
+        <!--Fill this out with semester options from the spreadsheets, this is just a test-->
+    </select>
+    <select id = "professor">
+        <option value="option2">Option 1</option>
+        <!--Fill this out with professor options from the spreadsheets, this is just a test-->
+    </select>
+    <select id = "section">
+        <option value="option3">Option 1</option>
+        <!--Fill this out with section options from the spreadsheets, this is just a test-->
+    </select>
+</div>
+</body>
+</html>

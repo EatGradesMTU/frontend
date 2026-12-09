@@ -1,4 +1,5 @@
 body {
+    /* displays everything in body as column, centers */
     display: flex;
     flex-direction: column;
     background-color: #1D1D1D;
@@ -6,6 +7,7 @@ body {
     align-items: center;
     }
 h1{
+    /* Change colors for text, assign font, user percentages for more accurate scaling on mobile*/
     color: #E6E980;
     text-align: center;
     font-family: "Montserrat", sans-serif;
@@ -13,6 +15,7 @@ h1{
     margin-bottom: 5px;
 }
 form {
+    /* displays everything in body as column, centers */
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -20,6 +23,7 @@ form {
         gap: 10px;
     }
 #username{
+    /* Changes color, font, adds border, assigns height and width for desktop view */
     border-width: 4px;
     border-color: #E6E980;
     font-family: "Montserrat", sans-serif;
@@ -28,6 +32,7 @@ form {
     margin-top: 10px;
 }
 #password{
+    /* Changes color, font, adds border, assigns height and width for desktop view */
     border-width: 4px;
     border-color: #E6E980;
     font-family: "Montserrat", sans-serif;
@@ -36,17 +41,20 @@ form {
     margin-top: 10px;
 }
 #loginButton {
+    /* Changes color, font, height for desktop */
     background-color:#E6E980;
     font-family: "Montserrat", sans-serif;
     height: 30px;
 }
 
     #not_affiliated {
+        /* Changes color, font, pads space between title */
         font-family: "Montserrat", sans-serif;
         color: #E2E2E2;
         margin-top: 5px;
         margin-bottom: 20px;
 }  
+/* Mobile view , changes, font size and height to make smaller, pad less space*/
 @media (max-width: 650px){
     h1 {
         font-size: 40px;
