@@ -83,6 +83,7 @@ courseSearch.addEventListener('keydown', (event) => {
 //Grabs the data from the backend and parses into the correct gradeData array and shows the graph
 async function parseData(subject, course, filter) {
   try {
+    subject = subject.toUpperCase();
     console.log("Started calling data");
     const response = await fetch(`${url}/sheet/${subject}-${course}/${filter}`);
 
