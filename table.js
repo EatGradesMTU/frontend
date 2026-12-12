@@ -240,8 +240,8 @@ async function parseData(subject, course, selectedDropdown) {
       }
     }
 
-    medianElement.innerHTML = "<span style='color:#E2E2E2; font-family: 'Montserrat', sans-serif;'> Median Grade: " + median "</span>";
-    totalElement.innerHTML = "<span style='color:#E2E2E2; font-family: 'Montserrat', sans-serif;'> Total Students: " + totalStudents "</span>";
+    medianElement.innerHTML = "<p id='median'> Median Grade: " + median + "</p>";
+    totalElement.innerHTML = "<p id='total'> Total Students: " + totalStudents + "</p>";
 
     drawChart(gradeData, `${subject}${course}`);
 
