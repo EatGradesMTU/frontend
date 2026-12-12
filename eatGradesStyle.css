@@ -89,12 +89,6 @@ input[type="search"] {
     margin-top: 5px;
     margin-bottom: 20px;
 }
-.medianElement {
-    /* Changes color, font for text */
-    font-family: "Montserrat", sans-serif;
-    color: #E2E2E2;
-    margin-bottom: 0px;
-}
 /* Mobile view, changes font sizes and padding to make smaller */
 @media (max-width: 650px){
     h1 {
