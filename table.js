@@ -12,8 +12,6 @@ const sectionDropdown = document.getElementById('section');
 
 const dataLink = document.getElementById('rawData');
 
-const semesters = ["Fall_2019", "Spring_2020", "Summer_2020", "Fall_2020", "Spring_2021", "Summer_2021", "Fall_2021", "Spring_2022", "Summer_2022", "Fall_2022", "Spring_2023", "Summer_2023", "Fall_2023", "Spring_2024", "Summer_2024", "Fall_2024", "Spring_2025", "Summer_2025", "Fall_2025", "Spring_2026", "Summer_2026"];
-
 const url = "https://api.eatgradesmtu.com"
 
 Chart.defaults.borderColor = "#B9BBBD";
@@ -94,12 +92,14 @@ async function parseData(subject, course, selectedDropdown) {
         semesterDropdown.removeChild(semesterDropdown.children[1]);
       }
 
+      // Get available semesters for a course
       const semesterResponse = await fetch(`${url}/sheet/bySemester/${subject}-${course}`);
 
       if (!semesterResponse.ok) {
         throw new Error("FAILED TO RETREIVE FROM BACKEND");
       }
 
+      // For every available semester for a course, add it to the dropdown.
       try {
         const semesterData = new Map(Object.entries(await semesterResponse.json()));
 
@@ -126,6 +126,7 @@ async function parseData(subject, course, selectedDropdown) {
         professorDropdown.removeChild(professorDropdown.children[1]);
       }
 
+      // Get all instructors for a course
       const professorResponse = await fetch(`${url}/sheet/${subject}-${course}/getInstructors`);
 
       if (!professorResponse.ok) {
@@ -134,6 +135,7 @@ async function parseData(subject, course, selectedDropdown) {
 
       const professors = new Map(Object.entries(await professorResponse.json()));
 
+      // FOr every instructor teaching a course, add them to the dropdown.
       for (entry of professors.entries()) {
         const para = document.createElement(`option`);
         para.innerText = entry[1];
@@ -152,6 +154,7 @@ async function parseData(subject, course, selectedDropdown) {
         sectionDropdown.removeChild(sectionDropdown.children[1]);
       }
 
+      // Get all sections for a given course.
       const sectionResponse = await fetch(`${url}/sheet/${subject}-${course}/getSections`);
 
       if (!sectionResponse.ok) {
@@ -159,8 +162,10 @@ async function parseData(subject, course, selectedDropdown) {
       }
 
       const sections = new Map(Object.entries(await sectionResponse.json()));
+      // Sort correctly with a manual sort function.
       const entries = sections.entries().toArray().sort((a, b) => a[1].localeCompare(a[2]));
 
+      // For every section that takes place during the semester chosen, add it to the dropdown.
       for (entry of entries) {
         var splitEntry = entry[1].split(':');
         if (splitEntry[0] === dropdown_data[0]) {
@@ -177,6 +182,7 @@ async function parseData(subject, course, selectedDropdown) {
 
     console.log("Started calling data");
 
+    // If filter is set to nothing, then look for all data for a given course.
     var filter = 's=Sum';
 
     if (dropdown_data[0] !== 'All') {
@@ -193,6 +199,7 @@ async function parseData(subject, course, selectedDropdown) {
       filter = `i=${dropdown_data[1]}`
     }
 
+    // Get the API link for the data
     const response = await fetch(`${url}/sheet/${subject}-${course}/${filter}`);
 
     dataLink.href = `${url}/sheet/${subject}-${course}/${filter}`;
@@ -210,6 +217,7 @@ async function parseData(subject, course, selectedDropdown) {
       result.set(entry[0], parseInt(entry[1]));
     }
 
+    // Map the gradeData array to the grades.
     gradeData = Array(8);
     gradeData[0] = result.get("A");
     gradeData[1] = result.get("AB");
@@ -225,11 +233,11 @@ async function parseData(subject, course, selectedDropdown) {
       if (gradeData[i] === undefined) { gradeData[i] = 0; }
     }
 
-    // Total
+    // Calculate Total
     const totalGrades = Math.sumPrecise(gradeData);
     const totalStudents = Math.sumPrecise(result.values().toArray());
 
-    // Median
+    // Calculate Median
     var median;
     var i = 0;
     for (entry of result.entries()) {
@@ -240,15 +248,19 @@ async function parseData(subject, course, selectedDropdown) {
       }
     }
 
+    // Update the median and total text.
     medianElement.innerHTML = "Median Grade: " + median;
     totalElement.innerHTML = "Total Students: " + totalStudents;
 
+    // Draw the chart
     drawChart(gradeData, `${subject}${course}`);
 
+    // Set persistent variables so the method can be called again with dropdowns.
     persistent_course = course;
     persistent_subject = subject;
 
   } catch (error) {
+    // Do not render the chart when an error is found.
     console.error(error.message);
     chart.destroy();
   }
@@ -287,6 +299,7 @@ sectionDropdown.addEventListener('change', (event) => {
   }
 });
 
+// Change the course and update the graph when the course search button is clicked.
 searchButton.addEventListener('click', (event) => {
   console.log("STARTED PULLING COURSE DATA");
   var result = courseSearch.value.match(/[A-Za-z]+|\d+/g); //Splits the string from letters and numbers
