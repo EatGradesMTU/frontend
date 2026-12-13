@@ -5,6 +5,7 @@ const searchButton = document.getElementById('searchButton');
 
 const medianElement = document.getElementById('median');
 const totalElement = document.getElementById('total');
+const cNameElement = document.getElementById('courseNameDynamic')
 
 const semesterDropdown = document.getElementById('semester');
 const professorDropdown = document.getElementById('professor');
@@ -251,6 +252,14 @@ async function parseData(subject, course, selectedDropdown) {
     // Update the median and total text.
     medianElement.innerHTML = "Median Grade: " + median;
     totalElement.innerHTML = "Total Students: " + totalStudents;
+
+    // Update the course name text.
+    const cName = await fetch(`${url}/sheet/${subject}-${course}/getName`);
+    if (!cName.ok) {
+      throw new Error("FAILED TO RETREIVE FROM BACKEND");
+    }
+    var cNameResult = (await cName.text());
+    cNameElement.innerHTML = cNameResult;
 
     // Draw the chart
     drawChart(gradeData, `${subject}${course}`);
