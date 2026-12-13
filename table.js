@@ -240,8 +240,8 @@ async function parseData(subject, course, selectedDropdown) {
       }
     }
 
-    medianElement.innerHTML = "<p id='median'> Median Grade: " + median + "</p>";
-    totalElement.innerHTML = "<p id='total'> Total Students: " + totalStudents + "</p>";
+    medianElement.innerHTML = "Median Grade: " + median;
+    totalElement.innerHTML = "Total Students: " + totalStudents;
 
     drawChart(gradeData, `${subject}${course}`);
 
